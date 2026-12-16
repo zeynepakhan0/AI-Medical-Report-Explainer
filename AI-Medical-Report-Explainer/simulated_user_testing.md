@@ -1,4 +1,4 @@
-# Task 4 — User Testing (Five-Participant Simulation)
+# User Testing (Five-Participant Simulation)
 
 **Project:** AI Medical Report Explainer  
 **Evidence type:** Simulated user-testing exercise — NOT real participant research  
