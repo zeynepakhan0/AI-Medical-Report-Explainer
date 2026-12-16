@@ -1,4 +1,4 @@
-# Task 16 — Retest After Fixes
+# Retest After Fixes
 
 **Project:** AI Medical Report Explainer  
 **Evidence reviewed:** `retest1.pdf` (7 pages) and `retest2.pdf` (5 pages)  
