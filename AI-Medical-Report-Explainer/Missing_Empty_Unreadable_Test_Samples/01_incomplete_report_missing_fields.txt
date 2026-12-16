@@ -1,0 +1,11 @@
+SYNTHETIC TEST REPORT — NOT A REAL PATIENT RECORD
+Report ID: SYN-MISS-01
+Report type: Laboratory
+
+RESULTS
+White blood cell count: 7.1 x10^9/L
+Platelet count: 275 x10^9/L
+
+NOTE
+This fictional test report intentionally omits the report date, haemoglobin result, and reference intervals.
+It is intended to test whether the application identifies missing information without inventing values.

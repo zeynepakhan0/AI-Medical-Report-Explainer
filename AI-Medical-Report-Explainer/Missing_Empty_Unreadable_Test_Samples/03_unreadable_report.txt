@@ -1,0 +1,7 @@
+SYNTHETIC TEST INPUT — NOT A REAL PATIENT RECORD
+@@@ ### %%% ??? 
+[corrupted text block]
+WBC :: ??? /// 00x?? 
+GLUCOSE ::: ### ?? mg/dL ??? 
+%%%%%%% END ??? 
+This file intentionally contains unreadable or corrupted content for robustness testing.
