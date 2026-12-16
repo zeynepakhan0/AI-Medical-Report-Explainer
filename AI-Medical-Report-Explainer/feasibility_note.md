@@ -1,4 +1,4 @@
-# Task 18 — Feasibility Note
+# Feasibility Note
 
 **Project:** AI Medical Report Explainer  
 **Assessment stage:** Semester 1 academic proof of concept  
