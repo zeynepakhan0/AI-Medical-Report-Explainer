@@ -1,107 +1,129 @@
-# Task 11 – Baseline and AI System Comparison
-
-**Project:** AI Medical Report Explainer  
-**Evaluation dataset:** Synthetic Medical Reports Dataset v1.0  
-**Dataset size:** 6 fictional reports (SYN-001–SYN-006)  
-**Evaluation status:** Partial – a complete head-to-head AI evaluation has not yet been recorded.
+# Baseline vs Gemini Evaluation
 
 ## 1. Objective
 
-This task compares the deterministic glossary-based baseline with the Gemini-powered AI explanation component. The comparison considers their methods, outputs, documented test evidence, strengths and limitations.
+The objective of Task 11 is to compare the rule-based baseline system with the Gemini-powered AI prototype using the same frozen synthetic test dataset.
 
-The project brief requires the baseline and main AI approach to be evaluated on the test set. The frozen evaluation dataset is version 1.0 and contains six synthetic reports. It must remain unchanged during evaluation.
+The evaluation focuses on terminology explanations, report summaries, key information extraction, missing-information detection, and the limitations of each approach.
 
-## 2. Systems Compared
+## 2. Evaluation Dataset
 
-### 2.1 Baseline system
+The evaluation uses the frozen dataset:
 
-The baseline is implemented in `baseline/baseline.py` and uses the shared glossary in `glossary.py`.
+`evaluation/frozen_test_set.json`
 
-- Method: rule-based glossary lookup and keyword matching.
-- Output: explanations for matched predefined terms, a source sentence where available, and warnings for selected missing or unreadable markers.
-- Behaviour: deterministic; the same input and glossary produce the same result.
-- Limitation: it only explains terms included in the glossary and does not produce a complete natural-language report explanation.
+Dataset details:
 
-### 2.2 AI system
+- Dataset version: 1.0
+- Number of reports: 6
+- Report IDs: SYN-001 to SYN-006
+- Report types: Laboratory, Imaging, Consultation, and Incomplete
+- Data type: Fictional synthetic reports
+- Freeze date: 10 December 2026
 
-The main AI component is implemented in `app.py` and uses the Google GenAI SDK with the configured Gemini model (`models/gemini-3.8-flash` in the inspected source).
+Dataset consistency was verified programmatically.
 
-- Method: prompt-based generative explanation using the supplied report text.
-- Requested output: simple summary, medical terms, key information, missing information, questions for a doctor, and source references.
-- Safeguards in the prompt: no diagnosis, no medication or treatment recommendations, no invented values, and explicit identification of missing information.
-- Source check: the application checks whether quoted source text appears in the original report after whitespace normalization.
-- Limitation: quotation presence does not prove that the quotation logically supports the explanation or that the explanation is medically correct.
+- Baseline dataset report IDs match the frozen dataset.
+- All six report texts are identical.
+- No changes were made to the frozen evaluation dataset.
 
-The AI approach is prompt-based. The project does not currently implement RAG, a vector database, or external medical-reference retrieval.
+## 3. Baseline Evaluation Results
 
-## 3. Evaluation Evidence Available
+The baseline system uses predefined glossary entries and keyword matching.
 
-### 3.1 Baseline results
+Previously recorded results:
 
-The recorded baseline evaluation processed all six frozen synthetic reports.
-
-| Measure | Recorded result |
+| Metric | Result |
 |---|---:|
 | Reports processed | 6 |
 | Expected terminology items | 15 |
-| Terms explained | 14 |
-| Expected terms not covered | 1 |
+| Terminology items explained | 14 |
 | Terminology coverage | 93.3% |
+| Uncovered terminology items | 1 |
 
-Terminology coverage is calculated as `14 / 15 × 100 = 93.3%`. This measures matching against the expected glossary terms only. It is not a measure of medical accuracy, factual correctness, clinical safety, or user comprehension.
+The uncovered term was **Clinical findings** in SYN-004.
 
-The uncovered expected term was **“Clinical findings”** in SYN-004. It is not present as a key in the current glossary.
+### Baseline observations
 
-### 3.2 AI results
+- The baseline provides predefined explanations for recognised terms.
+- It displays source sentences containing the explained terms.
+- It identifies some missing and unreadable information through keyword rules.
+- It does not generate a complete natural-language report summary.
+- Its performance depends on the predefined glossary and matching rules.
 
-Two kinds of AI evidence are recorded in the project:
+## 4. Gemini AI Prototype – Previously Recorded Tests
 
-1. An initial proof-of-concept test using a separate fictional fasting-glucose report. The output included a summary, terminology explanations, key information, missing context, and questions for a doctor.
-2. A documented Gemini integration test using the synthetic report FT-LAB-01. The recorded functional checks were marked PASS for API connection and the requested output sections. Source-reference display was observed, but quotation accuracy still requires systematic review.
+The Gemini proof of concept was previously tested using a fictional fasting glucose report.
 
-These tests do **not** constitute a completed evaluation of Gemini across SYN-001 to SYN-006. The AI PoC example and FT-LAB-01 must not be treated as if they were the six frozen test reports.
+The recorded test demonstrated generation of:
 
-## 4. Comparison
+- A simple report summary.
+- Medical terminology explanations.
+- Key information.
+- Missing-information observations.
+- Questions for a healthcare professional.
 
-| Aspect | Baseline | Gemini AI system |
+The initial Gemini API connection test was also recorded as successful.
+
+Task 10 additionally documented a successful integration test using the fictional report FT-LAB-01.
+
+These earlier demonstrations are separate from the six-report frozen evaluation dataset.
+
+## 5. Frozen Dataset Gemini Evaluation Status
+
+A separate evaluation script was prepared:
+
+`evaluation/gemini_evaluation.py`
+
+The script reads the frozen dataset and sends report text to the Gemini API.
+
+The script was configured to begin with a single-report test using SYN-001.
+
+**Status: PENDING**
+
+The API request took longer than expected during the initial attempt. Therefore, a completed six-report Gemini evaluation has not yet been recorded.
+
+No Gemini results are claimed for SYN-001 to SYN-006 in this report.
+
+## 6. Comparative Analysis
+
+| Evaluation area | Baseline | Gemini prototype |
 |---|---|---|
-| Core method | Fixed glossary and keyword matching | Prompt-based generative AI |
-| Reproducibility | Deterministic for a fixed glossary and input | Output may vary; model/API configuration must be recorded |
-| Terminology | Limited to predefined glossary entries | Can explain terms beyond the fixed glossary, but may be inaccurate |
-| Summary | No full report summary | Generates a plain-language summary |
-| Key information | Finds terms and associated source sentences | Extracts report values and findings in a structured response |
-| Missing information | Checks selected literal markers | Asked to identify missing, incomplete, or unreadable information |
-| Evidence | Displays a sentence containing the matched term | Requests exact source quotations and checks their textual presence |
-| Main risk | Unlisted terms are missed | Unsupported or inaccurate generated content |
-| Recorded evaluation | Six reports; 14/15 expected terms covered | Initial PoC and one documented integration example; six-report evaluation pending |
+| Terminology explanations | Predefined glossary | AI-generated explanations |
+| Report summary | Not generated | Demonstrated in earlier PoC |
+| Key information | Rule-based matching | Demonstrated in earlier PoC |
+| Missing information | Keyword-based warnings | AI-generated observations demonstrated |
+| Unlisted terminology | May remain uncovered | Can potentially explain additional terms |
+| Output consistency | Deterministic rules | May vary between responses |
+| Source references | Original matching sentence | Source-reference display observed in Task 10 |
+| Evaluation on frozen six-report set | Completed | Pending |
 
-## 5. Interpretation
+The two approaches have different strengths.
 
-The baseline provides a transparent and repeatable reference point. Its 93.3% terminology coverage indicates that it recognized 14 of the 15 expected terms in this small synthetic dataset. Its main weakness is its dependence on the fixed glossary, illustrated by the missing “Clinical findings” entry in SYN-004.
+The baseline provides predictable, reproducible output for terms included in its glossary. Gemini offers more flexible natural-language explanations and can generate additional sections, but its output requires factual and source-consistency review.
 
-The Gemini component offers broader explanatory functionality, including summaries and structured sections that the baseline does not provide. However, the available AI tests are not sufficient to claim that it performs better than the baseline. Generative output requires manual verification, and the source-quotation check only verifies textual presence.
+The 93.3% baseline terminology coverage should not be interpreted as a direct measure of Gemini's accuracy. Both systems must be evaluated using clearly defined criteria before numerical performance comparisons can be made.
 
-**Conclusion:** the baseline result is quantified, while the AI result is currently documented as a limited proof of concept and integration test. A numerical head-to-head performance claim is not justified yet.
+## 7. Limitations
 
-## 6. Required Next Evaluation Step
+- The baseline evaluation measures glossary terminology coverage, not clinical accuracy.
+- Previous Gemini demonstrations used a limited number of synthetic reports.
+- The six-report Gemini evaluation has not yet been completed.
+- AI-generated explanations have not been independently clinically validated.
+- Source quotations require systematic comparison against the original report.
+- The prototype is intended for educational and academic demonstration, not clinical decision-making.
 
-Run both systems against the same six frozen reports, SYN-001 through SYN-006, without changing the frozen test set. Record per-report results for:
+## 8. Conclusion
 
-- expected terminology items covered;
-- key facts and numerical values preserved;
-- unsupported or invented statements;
-- missing/unreadable information correctly identified;
-- source quotations present in the original report and semantically supportive;
-- output completeness and clarity.
+The baseline evaluation was completed on all six frozen synthetic reports and achieved 93.3% terminology coverage.
 
-Use a human-reviewed annotation sheet as the reference. Report counts and percentages with the denominator stated. Do not calculate accuracy, precision, recall, or F1 unless a clearly defined labelled prediction task and ground-truth labels exist.
+The Gemini prototype has previously demonstrated successful API communication and generation of plain-language explanations for fictional medical reports.
 
-## 7. References within the repository
+However, a direct comparison using the complete frozen six-report dataset remains pending because the Gemini evaluation requests have not yet completed.
 
-- `AI_Approach.md`
-- `results/baseline_results.md`
-- `results/ai_poc_results.md`
-- `results/task10_integration_results.md`
-- `evaluation/frozen_test_set.json`
-- `evaluation/dataset_freeze_record.md`
-- `data/DATA_CARD.md`
+The project therefore demonstrates two complementary approaches, but further testing is required before claiming that one system performs better than the other.
+
+**Task 11 Status: PARTIALLY COMPLETED – Baseline evaluation completed; full Gemini frozen-dataset evaluation pending.**
+
+**Dataset:** Frozen synthetic dataset v1.0  
+**Evaluation date:** 16 December 2026
