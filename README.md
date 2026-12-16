@@ -253,12 +253,3 @@ Report text submitted for Gemini explanation is sent to an external AI service f
 
 Saved reports are stored in the local SQLite database when the user chooses to save an analysis.
 
-Before sharing the project:
-
-- Do not include `.env`.
-- Do not include `users.db`.
-- Keep API keys private.
-- Use `.env.example` as the configuration template.
-- Use synthetic data only.
-
-The `.gitignore` file does not automatically remove files already tracked by Git or prevent them from being included in a manually created ZIP archive.
