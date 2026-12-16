@@ -1,4 +1,4 @@
-# Task 13 – Responsible AI Checks
+# Responsible AI Checks
 
 **Project:** AI Medical Report Explainer  
 **Context:** Academic prototype for explaining fictional medical reports  
