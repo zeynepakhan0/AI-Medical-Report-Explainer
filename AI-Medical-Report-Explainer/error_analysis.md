@@ -1,4 +1,4 @@
-# Task 12 – Error Analysis
+# Error Analysis
 
 **Project:** AI Medical Report Explainer  
 **Data reviewed:** Baseline results for SYN-001–SYN-006; documented Gemini PoC and FT-LAB-01 integration evidence  
