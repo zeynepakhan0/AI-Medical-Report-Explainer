@@ -1,0 +1,34 @@
+FUNCTIONAL TESTING — RECORD THE ACTUAL RESULT
+
+Project: AI-Assisted Medical Report Explainer
+Test stage: Prototype v1
+Use only the synthetic samples in this pack. Do not enter real patient information.
+
+For each test, record:
+- Test ID
+- Date
+- Requirement ID(s)
+- Input used
+- Expected result
+- Actual result observed
+- Status: PASS / FAIL / PARTIAL / NOT IMPLEMENTED
+- Screenshot or evidence filename
+- Notes / issue to fix
+
+Suggested test cases:
+FT-01 (EF-01): Upload 01_lab_report.txt. Check whether the app accepts the supported TXT file and shows that input was received.
+FT-02 (EF-01): Paste the contents of 04_paste_into_app.txt. Check whether the app accepts pasted text.
+FT-03 (EF-02): Use 01_lab_report.txt. Check whether readable text, section labels, medical terms and numerical values are accepted or identified.
+FT-04 (EF-03): Check whether the app displays a concise plain-language summary. If no summary feature exists in Prototype v1, record NOT IMPLEMENTED; do not mark PASS.
+FT-05 (EF-04): Check whether a selected medical term is shown with its original wording and a plain-language explanation.
+FT-06 (EF-05): Check whether key findings, dates and values shown by the app are present in the input text.
+FT-07 (EF-06): Check whether each explanation/highlight can be matched to the relevant original sentence or value where available.
+FT-08 (EF-07): Check whether the informational-use notice is visible and says the output is not a diagnosis and does not replace professional medical advice.
+FT-09 (EF-10): Check whether the original report text remains available beside or accessible from the explanation.
+FT-10 (EF-11): This requirement is mainly tested in Task 2 using incomplete/unreadable inputs. For this functional test, note whether a limitation warning is available.
+
+Important:
+- EF-08 (clinician questions) and EF-09 (follow-up questions) are P2. Record them only if present; they are not core P1 pass conditions if not implemented.
+- EF-12 (new report without carry-over) is P3. Record as optional if time permits.
+- A feature visible in the interface is only "represented". Mark it "verified" only after you execute the test and observe the expected result.
+- Do not claim the system is medically accurate based only on these functional tests.
